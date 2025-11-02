@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seleniumdemoapp-deployment
+  labels:
+    app: seleniumdemoapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: seleniumdemoapp
+  template:
+    metadata:
+      labels:
+        app: seleniumdemoapp
+    spec:
+      containers:
+        - name: seleniumdemoapp
+          image: kollurichandrakala/seleniumdemoapp:version1   # ✅ must exist on DockerHub
+          ports:
+            - containerPort: 5000
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

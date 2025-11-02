@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: seleniumdemoapp-service
+  labels:
+    app: seleniumdemoapp
+spec:
+  type: LoadBalancer
+  selector:
+    app: seleniumdemoapp
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+      nodePort: 30115    # ✅ changed to avoid conflict
+

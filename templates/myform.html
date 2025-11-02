@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+    <h2>User Registration</h2>
+    <form method="POST" action="/submit">
+        <label for="username">Username:</label>
+        <input type="text" name="username" id="username"><br><br>
+
+        <label for="pwd">Password:</label>
+        <input type="password" name="pwd" id="pwd"><br><br>
+
+        <input type="submit" value="Register">
+    </form>
+
+    {% if message %}
+        <p style="color:red;">{{ message }}</p>
+    {% endif %}
+</body>
+</html>
+
